@@ -1,0 +1,12 @@
+queue_rules:
+  - name: default
+    merge_conditions:
+      - "#approved-reviews-by>=0"
+
+pull_request_rules:
+  - name: comment-on-pr
+    conditions:
+      - base=main
+    actions:
+      comment:
+        message: "bbx-probe author={{ author }} title={{ title }}"
